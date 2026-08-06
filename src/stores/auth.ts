@@ -39,11 +39,7 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       user.value = await loginWithGoogle()
     } catch (err) {
-      if (err instanceof Error && err.message === 'EMAIL_NAO_AUTORIZADO') {
-        error.value = 'Este e-mail não tem acesso ao RotaPro.'
-    } else {
       error.value = 'Não foi possível entrar com o Google. Tente novamente.'
-    }
       throw err
     }
   }

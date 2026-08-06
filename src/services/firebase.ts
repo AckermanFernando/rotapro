@@ -8,6 +8,7 @@ import {
   type User,
 } from 'firebase/auth'
 import type { AuthUser } from '@/types/user'
+
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -20,7 +21,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig)
 export const auth = getAuth(app)
 
-
 function mapUser(user: User): AuthUser {
   return {
     uid: user.uid,
@@ -30,22 +30,10 @@ function mapUser(user: User): AuthUser {
   }
 }
 
-const ALLOWED_EMAILS = ['caiog0822@gmail.com']
-
 export async function loginWithGoogle(): Promise<AuthUser> {
   const provider = new GoogleAuthProvider()
   const result = await signInWithPopup(auth, provider)
-  const user = mapUser(result.user)
-
-  // const isAllowed = ALLOWED_EMAILS.includes(user.email)
-  // // ou: const isAllowed = user.email.endsWith(`@${ALLOWED_DOMAIN}`)
-
-  // if (!isAllowed) {
-  //   await firebaseSignOut(auth)
-  //   throw new Error('EMAIL_NAO_AUTORIZADO')
-  // }
-
-  return user
+  return mapUser(result.user)
 }
 
 export async function logout(): Promise<void> {
