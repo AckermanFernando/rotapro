@@ -9,30 +9,30 @@ export const useAuthStore = defineStore('auth', () => {
   const error = ref<string | null>(null)
   let unsubscribe: (() => void) | null = null
   // autenticado
-  function init() {
-    if (unsubscribe) return
-    // MODO TESTE — não usar em produção
-    user.value = {
-      uid: 'test-uid',
-      nome: 'Vendedor Teste',
-      email: 'teste@rotapro.dev',
-    }
-    isLoading.value = false
-
-    // linhas originais comentadas:
-    // unsubscribe = watchAuthState((current) => {
-    //   user.value = current
-    //   isLoading.value = false
-    // })
-  }
-
   // function init() {
   //   if (unsubscribe) return
-  //   unsubscribe = watchAuthState((current) => {
-  //     user.value = current
-  //     isLoading.value = false
-  //   })
+  //   // MODO TESTE — não usar em produção
+  //   user.value = {
+  //     uid: 'test-uid',
+  //     nome: 'Vendedor Teste',
+  //     email: 'teste@rotapro.dev',
+  //   }
+  //   isLoading.value = false
+
+  //   // linhas originais comentadas:
+  //   // unsubscribe = watchAuthState((current) => {
+  //   //   user.value = current
+  //   //   isLoading.value = false
+  //   // })
   // }
+
+  function init() {
+    if (unsubscribe) return
+    unsubscribe = watchAuthState((current) => {
+      user.value = current
+      isLoading.value = false
+    })
+  }
 
   async function login() {
     error.value = null
