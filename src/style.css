@@ -1,0 +1,79 @@
+:root {
+  --rp-primary: #1a73e8;
+  --rp-success: #22a45d;
+  --rp-warning: #f0a020;
+  --rp-danger: #e64340;
+  --rp-bg: #f4f6f8;
+  --rp-radius: 14px;
+  --el-color-primary: var(--rp-primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--rp-bg);
+  font-family:
+    'Segoe UI',
+    Roboto,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #1f2430;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile-first: big touch targets everywhere */
+.el-button {
+  --el-button-size: 44px;
+  border-radius: 10px;
+}
+
+.el-button--large {
+  height: 52px;
+  font-size: 16px;
+}
+
+.rp-page {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100%;
+  padding-bottom: 88px; /* room for bottom nav */
+}
+
+.rp-card {
+  background: #fff;
+  border-radius: var(--rp-radius);
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.rp-status-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.rp-status-dot--em_dia {
+  background: var(--rp-success);
+}
+.rp-status-dot--proximo_vencimento {
+  background: var(--rp-warning);
+}
+.rp-status-dot--inadimplente {
+  background: var(--rp-danger);
+}
+
+@media (min-width: 481px) {
+  .rp-page {
+    max-width: 560px;
+  }
+}
