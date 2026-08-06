@@ -37,13 +37,13 @@ export async function loginWithGoogle(): Promise<AuthUser> {
   const result = await signInWithPopup(auth, provider)
   const user = mapUser(result.user)
 
-  const isAllowed = ALLOWED_EMAILS.includes(user.email)
-  // ou: const isAllowed = user.email.endsWith(`@${ALLOWED_DOMAIN}`)
+  // const isAllowed = ALLOWED_EMAILS.includes(user.email)
+  // // ou: const isAllowed = user.email.endsWith(`@${ALLOWED_DOMAIN}`)
 
-  if (!isAllowed) {
-    await firebaseSignOut(auth)
-    throw new Error('EMAIL_NAO_AUTORIZADO')
-  }
+  // if (!isAllowed) {
+  //   await firebaseSignOut(auth)
+  //   throw new Error('EMAIL_NAO_AUTORIZADO')
+  // }
 
   return user
 }
